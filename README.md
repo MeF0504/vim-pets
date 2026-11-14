@@ -72,11 +72,14 @@ echo has('nvim') "=1
 
 ### To put pets of image files...
 
-NOTE: currently this function works only Vim.
-
-- `image`
+- `image` for Vim
 ```vim
-echo has('image') "=1
+echo has('image')  " = 1
+```
+
+- `vim.ui.img` for neovim
+```vim
+echo luaeval('vim.ui ~= nil and vim.ui.img ~= nil')  " = v:true
 ```
 
 - `python3` support and [Pillow](https://pillow.readthedocs.io/en/stable/) package.

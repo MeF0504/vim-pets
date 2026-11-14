@@ -89,7 +89,7 @@ function! pets#main#rm_config(key) abort
     call remove(s:pets_status, a:key)
 endfunction
 
-function! pets#main#rm_pets(idx)
+function! pets#main#rm_pets(idx) abort
     if !has_key(s:pets_status.pets, a:idx)
         call pets#main#log(printf('%d is already removed', a:idx))
         return -1
@@ -127,7 +127,7 @@ function! s:set_ball_subopt(opt1, opt2, val) abort
     let s:pets_status.ball[a:opt1][a:opt2] = a:val
 endfunction
 
-function! s:rm_pets_subopt(idx, opt1, opt2)
+function! s:rm_pets_subopt(idx, opt1, opt2) abort
     if !has_key(s:pets_status.pets, a:idx)
         call pets#main#log(printf('%d is already removed (subopt:%s)', a:idx, a:opt))
         return -1
@@ -602,7 +602,7 @@ function! s:pets_cb(timer_id) abort
     endfor
 endfunction
 
-function! pets#main#put_pets(name, nick)
+function! pets#main#put_pets(name, nick) abort
     if !has_key(s:pets_status, 'pets')
         let s:pets_status.pets = {}
     endif
